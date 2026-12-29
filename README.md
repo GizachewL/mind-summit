@@ -1,6 +1,6 @@
-# ⛰️ Mind Summit
+# Mind Summit
 
-A brain-challenge game for children and adults, with number, pattern, memory and everyday maths puzzles. Available in English and Amharic.
+A polished, offline-friendly brain-challenge game for number, pattern, memory and everyday-maths puzzles. Available in English and Amharic.
 
 ## Game modes
 
@@ -17,7 +17,8 @@ Levels: Explorer, Thinker, Master.
 - Accuracy for each skill, with practice for the weakest one
 - Challenge codes so a friend plays the same puzzles and tries to beat your score
 - A review of missed number questions after a game
-- Works offline and can be installed to the home screen (on the GitHub Pages site)
+- Responsive layout with dark/light themes, keyboard focus states and reduced-motion support
+- Works offline and can be installed to the home screen on a secure GitHub Pages site
 
 ## Run it
 
@@ -25,10 +26,12 @@ Open `index.html` in any modern web browser. There is nothing to install or buil
 
 ## Publish with GitHub Pages
 
-1. In this repository, open **Settings**, then **Pages**.
-2. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
-3. Choose the **main** branch and the **/ (root)** folder, then **Save**.
-4. After a few minutes, the game is at `https://GizachewL.github.io/mind-summit/`.
+1. In this repository, open **Settings → Pages**.
+2. Under **Build and deployment**, choose **GitHub Actions** as the source.
+3. Open **Actions**, select **Deploy to GitHub Pages**, and run the workflow on `main`.
+4. After deployment, GitHub shows the game URL in **Settings → Pages**.
+
+Publishing is manual so a regular code push does not deploy unexpectedly. GitHub Pages access for private repositories depends on your GitHub plan; to publish a public site, make the repository public before enabling Pages.
 
 ## Privacy
 
