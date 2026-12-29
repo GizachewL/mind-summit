@@ -22,7 +22,22 @@ Levels: Explorer, Thinker, Master.
 
 ## Run it
 
-Open `index.html` in any modern web browser. There is nothing to install or build. Keep all the files together in the top folder of the repository.
+Open `www/index.html` in any modern web browser. The web game is also bundled into the Android and iOS apps, and runs offline without a server.
+
+## Build mobile apps
+
+Requires Node.js 24 or later, Android Studio for Android builds, and macOS with Xcode for iOS builds.
+
+1. Run `npm ci`.
+2. Run `npx cap sync`.
+3. Open Android Studio with `npm run open:android`, or open the generated `ios/App/App.xcodeproj` in Xcode.
+4. Use Android Studio or Xcode to build and sign a release for the relevant app store.
+
+To build test packages in GitHub, open **Actions → Build mobile apps**, select `both`, and run the workflow. It creates an Android debug APK for testing and an iOS Simulator build. The iOS Simulator build is not installable on a physical iPhone.
+
+App identifier: `com.gizachewl.mindsummit`. Choose the final identifier before publishing; app stores do not allow changing it after release. Android signing keys and Apple developer signing/provisioning are private credentials and must be configured by the app owner.
+
+For store distribution, generate a signed Android App Bundle (`.aab`) with your private keystore in Android Studio, and archive/sign/upload the iOS app from Xcode with your Apple Developer team and provisioning. Google Play and App Store distribution require developer accounts and signed release builds; this repository does not include store credentials. Never commit signing keys, certificates, or passwords.
 
 ## Publish with GitHub Pages
 
