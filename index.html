@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mind Summit</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#3348c9">
+<meta name="claude:search" content="Mind Summit is a brain-challenge game with number, pattern, memory and everyday maths puzzles. Play a daily climb, race a computer rival, duel a friend on one device or practise without a timer, in English or Amharic.">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--dim:#5a6478;--line:#d9deea;--accent:#3348c9;--on:#fff;--good:#14763d;--bad:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1320;--card:#1a2032;--ink:#eef1f8;--dim:#a4adc2;--line:#303853;--accent:#8c9cff;--on:#0f1320;--good:#5ed18b;--bad:#ff8a80}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 system-ui,"Noto Sans Ethiopic",sans-serif}
+main{max-width:560px;margin:auto;padding:16px}h1{font-size:2rem;margin:.2em 0}
+button{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px;min-height:56px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}button.main,button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+input{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px;min-width:0;flex:2}
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+<style>
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.row>button{flex:1}.col{display:grid;gap:10px;margin:14px 0}
+.col button{text-align:left}small{display:block;font-size:.8rem;opacity:.85}.dim{color:var(--dim)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0;text-align:center}
+.q{font-size:1.9rem;font-weight:700;overflow-wrap:anywhere}.q.long{font-size:1.3rem}.ans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ans button{font-size:1.5rem}button.good{border-color:var(--good);background:var(--good);color:var(--bg)}button.bad{border-color:var(--bad);background:var(--bad);color:var(--bg)}
+.grid{display:grid;gap:8px;max-width:340px;margin:12px auto}.grid button{aspect-ratio:1;min-height:0;padding:0}.grid button.lit{background:var(--accent);border-color:var(--accent)}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+</style>
+<script>
+const T={
+en:{tag:"Climb higher by thinking: numbers, patterns and memory.",level:"Level",lv:["Explorer","Thinker","Master"],
+daily:"Daily Climb",dailyD:"Same 10 puzzles for everyone today",rival:"Beat the Rival",rivalD:"Race a computer opponent",duel:"Friend Duel",duelD:"Two players, one device, same puzzles",calm:"Calm Practice",calmD:"No timer. Learn at your own pace",
+best:"Today's best",solve:"Solve",next:"What comes next?",watch:"Watch the lit squares",tap:"Tap the squares that were lit",right:"Correct!",wrong:"Not this time.",time:"Time is up.",answer:"Answer",go:"Continue",you:"You",bot:"Rival",p1:"Player 1",p2:"Player 2",pass:"Pass the device to Player 2. No peeking at the score!",start:"Start",done:"Finished",win:"wins!",tie:"It's a tie!",youwin:"You reached the top first!",botwin:"The rival won this climb. Try again!",correct:"correct",again:"Play again",home:"Home",share:"Copy my result",copied:"Copied",
+life:"Everyday maths",change:"An item costs {0}. You pay {1}. What is your change?",mins:"How many minutes is it from {0} to {1}?",disc:"A price of {0} has a {1}% discount. What is the new price?",unit:"{0} items cost {1}. What do {2} items cost?",work:"How:",
+skill:{num:"Numbers",pat:"Patterns",mem:"Memory",life:"Everyday maths"},rank:["Base Camp","Trail Walker","Climber","Ridge Master","Summit Legend"],streak:"day streak",train:"Train your weakest skill",code:"Challenge code",play:"Play",badcode:"That code is not valid.",chal:"Friend Challenge",target:"Score to beat",review:"Learn from your misses",
+add:"Each step adds",sub:"Each step subtracts",mul:"Each step multiplies by",grow:"The gap grows by 1 each time",fib:"Add the two numbers before",ord:"Multiply first, then add or subtract"},
+am:{tag:"በማሰብ ወደ ላይ ውጣ፦ ቁጥሮች፣ ቅደም ተከተሎች እና ትውስታ።",level:"ደረጃ",lv:["ጀማሪ","አሳቢ","ሊቅ"],
+daily:"የዕለቱ ፈተና",dailyD:"ዛሬ ለሁሉም ተመሳሳይ 10 ጥያቄዎች",rival:"ተፎካካሪውን አሸንፍ",rivalD:"ከኮምፒውተር ጋር ተወዳደር",duel:"የጓደኛ ውድድር",duelD:"ሁለት ተጫዋቾች፣ አንድ መሣሪያ",calm:"የተረጋጋ ልምምድ",calmD:"ያለ ሰዓት ገደብ ተማር",
+best:"የዛሬ ምርጥ",solve:"አስላ",next:"ቀጣዩ ቁጥር ምንድነው?",watch:"የበሩትን ሳጥኖች ተመልከት",tap:"በርተው የነበሩትን ሳጥኖች ንካ",right:"ትክክል!",wrong:"አልተሳካም።",time:"ጊዜ አልቋል።",answer:"መልስ",go:"ቀጥል",you:"አንተ",bot:"ተፎካካሪ",p1:"ተጫዋች 1",p2:"ተጫዋች 2",pass:"መሣሪያውን ለተጫዋች 2 ስጥ።",start:"ጀምር",done:"ተጠናቋል",win:"አሸንፏል!",tie:"እኩል ነው!",youwin:"አሸንፈሃል!",botwin:"ተፎካካሪው አሸንፏል። እንደገና ሞክር!",correct:"ትክክል",again:"እንደገና ተጫወት",home:"መነሻ",share:"ውጤቴን ቅዳ",copied:"ተቀድቷል",
+life:"የዕለት ተዕለት ሒሳብ",change:"የዕቃ ዋጋ {0} ነው። {1} ከፈልክ። መልስህ ስንት ነው?",mins:"ከ{0} እስከ {1} ስንት ደቂቃ ነው?",disc:"ዋጋ {0} ሆኖ {1}% ቅናሽ አለው። አዲሱ ዋጋ ስንት ነው?",unit:"{0} ዕቃዎች {1} ያወጣሉ። {2} ዕቃዎች ስንት ያወጣሉ?",work:"አሠራር፦",
+skill:{num:"ቁጥሮች",pat:"ቅደም ተከተል",mem:"ትውስታ",life:"የዕለት ተዕለት ሒሳብ"},rank:["መነሻ ካምፕ","መንገደኛ","ወጣች","የሸንተረር ጌታ","የጫፍ ጀግና"],streak:"ተከታታይ ቀናት",train:"ደካማ ክህሎትህን አለማምድ",code:"የጓደኛ የፈተና ኮድ",play:"ጀምር",badcode:"ኮዱ ትክክል አይደለም።",chal:"የጓደኛ ፈተና",target:"ማለፍ ያለብህ ውጤት",review:"ከስህተቶችህ ተማር",
+add:"በየደረጃው የሚደመር",sub:"በየደረጃው የሚቀነስ",mul:"በየደረጃው የሚባዛው",grow:"ልዩነቱ በየጊዜው በ1 ይጨምራል",fib:"ሁለቱን ቀዳሚ ቁጥሮች ደምር",ord:"መጀመሪያ አባዛ፣ ከዚያ ደምር ወይም ቀንስ"}};
+const $=s=>document.querySelector(s),app=$("#app");
+let lang="en",level=0,G=null,timers=[];
+const mem={};
+const store={get(k){try{return localStorage.getItem(k)??mem[k]}catch{return mem[k]}},set(k,v){mem[k]=v;try{localStorage.setItem(k,v)}catch{}}};
+lang=store.get("ms-lang")==="am"?"am":"en";level=Math.min(2,Math.max(0,+store.get("ms-level")||0));
+const t=k=>T[lang][k];
+function rng(seed){let h=2166136261;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),16777619);
+return()=>{h=h+0x6D2B79F5|0;let x=Math.imul(h^h>>>15,1|h);x^=x+Math.imul(x^x>>>7,61|x);return((x^x>>>14)>>>0)/4294967296}}
+const KINDS=["num","pat","mem","life"];
+function makeQ(r,i,lv,only){
+const n=(a,b)=>a+Math.floor(r()*(b-a+1)),kind=only||KINDS[i%4];
+if(kind==="mem"){const size=3+lv,count=3+lv+Math.floor(i/4),cells=new Set();while(cells.size<count)cells.add(n(0,size*size-1));return{kind,size,cells:[...cells]}}
+let text,a,why,v;
+if(kind==="life"){
+ const type=["change","mins","disc","unit"][n(0,lv+1)];text=type;why="work";let note;
+ if(type==="change"){const price=n(5,45+lv*200),paid=(Math.floor(price/50)+1)*50;v=[price,paid];a=paid-price;note=`${paid} − ${price}`}
+ else if(type==="mins"){const h=n(1,10),m=5*n(0,11),d=5*n(3,18),end=h*60+m+d,f=x=>`${Math.floor(x/60)}:${String(x%60).padStart(2,"0")}`;v=[f(h*60+m),f(end)];a=d;note=`${v[1]} − ${v[0]}`}
+ else if(type==="disc"){const price=20*n(3,40),pc=[10,25,40,50][n(0,3)];v=[price,pc];a=price-price*pc/100;note=`${price} − ${price*pc/100}`}
+ else{const k=n(2,6),each=n(3,25),m=n(7,12);v=[k,k*each,m];a=m*each;note=`${k*each} ÷ ${k} × ${m}`}
+ return finish(note)
+}else if(kind==="num"){
+ if(lv===0){let x=n(2,20),y=n(1,15);if(r()<.5){text=`${x} + ${y}`;a=x+y}else{if(y>x)[x,y]=[y,x];text=`${x} − ${y}`;a=x-y}}
+ else if(lv===1){const x=n(3,12),y=n(3,12),z=n(2,9);text=`${x} × ${y} + ${z}`;a=x*y+z;why="ord"}
+ else{const x=n(11,29),y=n(4,12),z=n(11,39);text=`${x} × ${y} − ${z}`;a=x*y-z;why="ord"}
+}else{
+ const type=n(0,lv+1),s=n(1,9),d=n(2,4+lv*4);let seq=[],note="";
+ if(type===0){seq=[0,1,2,3,4].map(k=>s+k*d);why="add";note=d}
+ else if(type===1){seq=[0,1,2,3,4].map(k=>s+d*5-k*d);why="sub";note=d}
+ else if(type===2){const m=lv===2?3:2;seq=[0,1,2,3,4].map(k=>s*m**k);why="mul";note=m}
+ else{let x=s,y=s+d;if(r()<.5){seq=[x,y];while(seq.length<5)seq.push(seq.at(-1)+seq.at(-2));why="fib"}else{for(let k=0;k<5;k++){seq.push(x);x+=d+k}why="grow"}}
+ a=seq.pop();text=seq.join(", ")+", ?";return finish(note)}
+return finish("");
+function finish(note){const set=new Set([a]);while(set.size<4){const c=a+(r()<.5?-1:1)*n(1,10);if(c>=0)set.add(c)}
+ const opts=[...set];for(let k=3;k;k--){const j=n(0,k);[opts[k],opts[j]]=[opts[j],opts[k]]}return{kind,text,a,opts,why,note,v}}
+}
+const today=()=>new Date().toLocaleDateString("en-CA");
+function clear(){timers.forEach(clearTimeout);timers.forEach(clearInterval);timers=[]}
+function btn(label,fn,cls){const b=document.createElement("button");b.innerHTML=label;if(cls)b.className=cls;b.onclick=fn;return b}
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+function home(){
+ clear();G=null;document.documentElement.lang=lang;app.replaceChildren(el("h1","","⛰️ Mind Summit"),el("p","dim",t("tag")));
+ const L=el("div","row");[["en","English"],["am","አማርኛ"]].forEach(([k,v])=>{const b=btn(v,()=>{lang=k;store.set("ms-lang",k);home()});b.setAttribute("aria-pressed",lang===k);L.append(b)});
+ const V=el("div","row");t("lv").forEach((v,i)=>{const b=btn(v,()=>{level=i;store.set("ms-level",i);home()});b.setAttribute("aria-pressed",level===i);V.append(b)});
+ const M=el("div","col");["daily","rival","duel","calm"].forEach((m,i)=>M.append(btn(`<b>${t(m)}</b><small>${t(m+"D")}</small>`,()=>start(m),i?"":"main")));
+ const S=stats(),ri=rankOf(S.xp),P=el("div","card",`<b>${t("rank")[ri]}</b> · ${S.xp} XP · 🔥 ${liveStreak(S)} ${t("streak")}<div class="bar"><i style="width:${ri>3?100:(S.xp-XP[ri])/(XP[ri+1]-XP[ri])*100}%"></i></div>`);
+ const played=KINDS.filter(k=>S.kinds[k]);
+ if(played.length){const acc=k=>S.kinds[k][0]/S.kinds[k][1];P.append(el("small","dim",played.map(k=>`${t("skill")[k]} ${Math.round(acc(k)*100)}%`).join(" · ")));const weak=played.sort((x,y)=>acc(x)-acc(y))[0];P.append(btn(`${t("train")}: ${t("skill")[weak]}`,()=>start("calm",null,weak)))}
+ const C=el("div","row"),inp=el("input"),msg=el("p","dim");inp.id="code";inp.placeholder=t("code");inp.setAttribute("aria-label",t("code"));
+ C.append(inp,btn(t("play"),()=>{const m=inp.value.trim().match(/([012])\.([\w-]{1,40})\.(\d{1,5})$/);if(!m){msg.textContent=t("badcode");return}level=+m[1];start("chal",{seed:m[2],target:+m[3]})}));
+ const best=store.get(`ms-best-${today()}-${level}`);
+ app.append(L,P,el("p","dim",t("level")),V,M,C,msg);if(best)app.append(el("p","dim",`${t("best")}: ${best}`));
+}
+const XP=[0,2000,8000,25000,60000],rankOf=x=>XP.filter(v=>x>=v).length-1;
+function stats(){try{const s=JSON.parse(store.get("ms-stats"));if(s&&s.kinds)return s}catch{}return{xp:0,streak:0,last:"",kinds:{}}}
+const yesterday=()=>{const d=new Date();d.setDate(d.getDate()-1);return d.toLocaleDateString("en-CA")};
+const liveStreak=s=>s.last===today()||s.last===yesterday()?s.streak:0;
+function record(){const S=stats(),P=G.players[0];S.xp+=P.score;S.streak=S.last===today()?S.streak:liveStreak(S)+1;S.last=today();
+ G.qs.forEach((q,i)=>{const k=S.kinds[q.kind]||=[0,0];k[0]+=P.marks.codePointAt(i*2)===0x1F7E9;k[1]++});store.set("ms-stats",JSON.stringify(S))}
+function start(mode,ch,only){
+ const seed=ch?ch.seed:mode==="daily"?`daily-${today()}-${level}`:Math.random().toString(36).slice(2,8),r=rng(seed);
+ G={mode,seed,only,target:ch?.target,qs:Array.from({length:10},(_,i)=>makeQ(r,i,level,only)),i:0,p:0,players:[{score:0,ok:0,streak:0,marks:""},{score:0,ok:0,streak:0,marks:""}],bot:0};ask();
+}
+function ask(){
+ clear();const q=G.qs[G.i],P=G.players[G.p];
+ const name=G.mode==="duel"?t(G.p?"p2":"p1")+" · ":"";
+ app.replaceChildren(btn("← "+t("home"),home),el("p","dim",`${name}${G.i+1}/10 · ★ ${P.score}${G.mode==="rival"?` · ${t("bot")} ${G.bot}`:""}${P.streak>1?` · 🔥 ${P.streak}`:""}`));
+ const fill=el("i"),bar=el("div","bar");bar.append(fill);fill.style.width="100%";
+ const card=el("div","card"),area=el("div");app.append(bar,card,area);
+ let began,over=false;const limit=20000;
+ const clock=()=>{if(G.mode==="calm"){bar.hidden=true;return}began=Date.now();timers.push(setInterval(()=>{const left=1-(Date.now()-began)/limit;fill.style.width=Math.max(0,left*100)+"%";if(left<=0)end(false,true)},200))};
+ let reveal=()=>{};
+ function end(ok,timeout){
+  if(over)return;over=true;clear();
+  const left=G.mode==="calm"?0:Math.max(0,1-(Date.now()-began)/limit);
+  if(ok){P.streak++;P.ok++;P.score+=Math.round((100+100*left+10*Math.min(P.streak-1,5))*(1+level*.5))}else P.streak=0;
+  P.marks+=ok?"🟩":"🟥";
+  if(G.mode==="rival"&&Math.random()<[.55,.7,.82][level])G.bot+=Math.round((100+100*(.25+Math.random()*.4))*(1+level*.5));
+  reveal();area.querySelectorAll("button").forEach(b=>b.disabled=true);
+  let msg=`<b>${ok?"✓ "+t("right"):"✗ "+t(timeout?"time":"wrong")}</b>`;
+  if(q.kind!=="mem"){msg+=`<br>${t("answer")}: ${q.a}`;if(q.why)msg+=`<br><span class="dim">${t(q.why)} ${q.note}</span>`}
+  const fb=el("div","card",msg),go=btn(t("go"),advance,"main");fb.append(el("br"),go);app.append(fb);go.focus();
+ }
+ if(q.kind!=="mem"){
+  card.append(el("div","dim",t({num:"solve",pat:"next",life:"life"}[q.kind])),el("div",q.kind==="life"?"q long":"q",qText(q)));area.className="ans";
+  const bs=q.opts.map(o=>btn(o,e=>{if(o!==q.a)e.currentTarget.classList.add("bad");end(o===q.a)}));area.append(...bs);
+  reveal=()=>bs[q.opts.indexOf(q.a)].classList.add("good");clock();
+ }else{
+  const title=el("div","q",t("watch"));card.append(title);area.className="grid";area.style.gridTemplateColumns=`repeat(${q.size},1fr)`;
+  let ready=false;const picked=new Set();
+  const bs=Array.from({length:q.size**2},(_,k)=>{const b=btn("",()=>{if(!ready||picked.has(k))return;picked.add(k);
+   if(!q.cells.includes(k)){b.classList.add("bad");end(false)}else{b.classList.add("good");if(picked.size===q.cells.length)end(true)}},q.cells.includes(k)?"lit":"");b.setAttribute("aria-label",`${Math.floor(k/q.size)+1}, ${k%q.size+1}`);return b});
+  area.append(...bs);reveal=()=>q.cells.forEach(k=>bs[k].classList.add("good"));
+  timers.push(setTimeout(()=>{bs.forEach(b=>b.classList.remove("lit"));title.textContent=t("tap");ready=true;clock()},G.mode==="calm"?3500:2200-level*300));
+ }
+ scrollTo(0,0);
+}
+const qText=q=>q.kind==="life"?t(q.text).replace(/\{(\d)\}/g,(_,i)=>q.v[i]):q.text;
+function advance(){
+ if(++G.i<10)return ask();
+ if(G.mode==="duel"&&G.p===0){G.p=1;G.i=0;clear();app.replaceChildren(el("div","card",`<p>${t("pass")}</p>`),btn(t("start"),ask,"main"));return}
+ results();
+}
+function results(){
+ const[a,b]=G.players;if(G.mode!=="duel")record();let head=t("done"),body=`<div class="q">★ ${a.score}</div><p>${a.ok}/10 ${t("correct")}<br>${a.marks}</p>`;
+ if(G.mode==="rival"){head=t(a.score>G.bot?"youwin":a.score<G.bot?"botwin":"tie");body+=`<p>${t("bot")}: ${G.bot}</p>`}
+ if(G.mode==="chal"){head=a.score>G.target?`${t("you")} · ★ ${a.score} > ${G.target} 🏆`:t("chal");body+=`<p>${t("target")}: ${G.target}</p>`}
+ if(G.mode==="duel"){head=a.score===b.score?t("tie"):`${t(a.score>b.score?"p1":"p2")} ${t("win")}`;body=`<p>${t("p1")}: <b>${a.score}</b> (${a.ok}/10)</p><p>${t("p2")}: <b>${b.score}</b> (${b.ok}/10)</p>`}
+ if(G.mode==="daily"){const k=`ms-best-${today()}-${level}`;store.set(k,Math.max(a.score,+store.get(k)||0))}
+ app.replaceChildren(el("h1","",head),el("div","card",body));
+ const row=el("div","row"),mode=G.mode;
+ if(mode!=="duel"){const text=`Mind Summit ${today()} · ${T.en.lv[level]} · ${T.en[mode]}\n★ ${a.score} (${a.ok}/10)\n${a.marks}`+(mode==="calm"?"":`\nCan you beat me? Code: ${level}.${G.seed}.${a.score}`),out=el("p","dim");
+  row.append(btn(t("share"),async e=>{const s=e.currentTarget;try{await navigator.clipboard.writeText(text);s.textContent=t("copied")}catch{out.textContent=text}}));app.append(out)}
+ const seed=G.seed,target=G.target,only=G.only;
+ row.append(btn(t("again"),()=>start(mode,mode==="chal"?{seed,target}:null,only),"main"),btn(t("home"),home));app.append(row);
+ const missed=mode==="duel"?[]:G.qs.filter((q,i)=>q.kind!=="mem"&&a.marks.codePointAt(i*2)!==0x1F7E9);
+ if(missed.length){app.append(el("h2","",t("review")));missed.forEach(q=>app.append(el("div","card",`${qText(q)}<br><b>${t("answer")}: ${q.a}</b>${q.why?`<br><span class="dim">${t(q.why)} ${q.note}</span>`:""}`)))}
+}
+home();
+if(location.protocol==="https:")try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch{}
+</script>
+</body>
+</html>
