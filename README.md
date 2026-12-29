@@ -26,7 +26,7 @@ Open `www/index.html` in any modern web browser. The web game is also bundled in
 
 ## Build mobile apps
 
-Requires Node.js 24 or later, Android Studio for Android builds, and macOS with Xcode for iOS builds.
+Requires Node.js 22 or later, Android Studio for Android builds, and macOS with Xcode for iOS builds.
 
 1. Run `npm ci`.
 2. Run `npx cap sync`.
