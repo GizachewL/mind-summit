@@ -97,28 +97,41 @@ button.bad{border-color:var(--bad);background:var(--bad);color:#210a10}
 .results-card{max-width:620px;margin:20px auto;text-align:center}
 .results-actions{justify-content:center}
 .results-card .q{color:var(--gold)}
+.matrix{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:300px;margin:10px auto}.matrix span{border:2px solid var(--line);border-radius:10px;min-height:64px;display:grid;place-items:center}
+.fig{display:inline-grid;grid-template-columns:repeat(3,22px);gap:3px;vertical-align:middle;margin:6px}.fig i{height:22px;border:1px solid var(--dim);border-radius:4px}.fig i.on{background:currentColor}
+.me{font-weight:700;color:var(--accent)}
 @media(max-width:760px){.home-shell{padding-top:12px}.topbar{margin-bottom:34px}.hero{grid-template-columns:1fr;gap:22px}.hero h1{font-size:clamp(3rem,15vw,5.2rem)}.progress-card{max-width:520px}.mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mode-card{min-height:150px}.challenge-panel{grid-template-columns:1fr;gap:12px}}
 @media(max-width:460px){main{padding:14px}.brand{font-size:.95rem}.brand-mark{width:34px;height:34px}.locale-switch button{padding:7px 9px;font-size:.8rem}.hero{margin-bottom:32px}.section{margin-bottom:28px}.mode-grid{gap:8px}.mode-card{min-height:150px;padding:14px}.mode-title{font-size:.96rem}.mode-card small{font-size:.78rem}.challenge-panel{padding:17px}.challenge-form{flex-wrap:wrap}.challenge-form button{flex:1}.answer-grid{gap:8px}.answer-grid button{min-height:64px}.card{border-radius:20px}}
 </style>
+<script src="aptitude.js"></script>
 <script>
 const T={
 en:{tag:"Climb higher by thinking: numbers, patterns and memory.",level:"Level",lv:["Explorer","Thinker","Master"],
 daily:"Daily Climb",dailyD:"Same 10 puzzles for everyone today",rival:"Beat the Rival",rivalD:"Race a computer opponent",duel:"Friend Duel",duelD:"Two players, one device, same puzzles",calm:"Calm Practice",calmD:"No timer. Learn at your own pace",
-best:"Today's best",progress:"YOUR CLIMB",xp:"TOTAL XP",streakShort:"STREAK",choose:"Choose your climb",chooseHint:"Four ways to test your mind. How high can you score?",levelHint:"Set your difficulty",challengeTitle:"Challenge a friend",challengeHint:"Enter a friend's code and try to beat their score.",solve:"Solve",next:"What comes next?",watch:"Watch the lit squares",tap:"Tap the squares that were lit",right:"Correct!",wrong:"Not this time.",time:"Time is up.",answer:"Answer",go:"Continue",you:"You",bot:"Rival",p1:"Player 1",p2:"Player 2",pass:"Pass the device to Player 2. No peeking at the score!",start:"Start",done:"Finished",win:"wins!",tie:"It's a tie!",youwin:"You reached the top first!",botwin:"The rival won this climb. Try again!",correct:"correct",again:"Play again",home:"Home",share:"Copy my result",copied:"Copied",
+best:"Today's best",progress:"YOUR CLIMB",xp:"TOTAL XP",streakShort:"STREAK",choose:"Choose your climb",chooseHint:"Test your mind. How high can you score?",levelHint:"Set your difficulty",challengeTitle:"Challenge a friend",challengeHint:"Enter a friend's code and try to beat their score.",solve:"Solve",next:"What comes next?",watch:"Watch the lit squares",tap:"Tap the squares that were lit",right:"Correct!",wrong:"Not this time.",time:"Time is up.",answer:"Answer",go:"Continue",you:"You",bot:"Rival",p1:"Player 1",p2:"Player 2",pass:"Pass the device to Player 2. No peeking at the score!",start:"Start",done:"Finished",win:"wins!",tie:"It's a tie!",youwin:"You reached the top first!",botwin:"The rival won this climb. Try again!",correct:"correct",again:"Play again",home:"Home",share:"Copy my result",copied:"Copied",
 life:"Everyday maths",change:"An item costs {0}. You pay {1}. What is your change?",mins:"How many minutes is it from {0} to {1}?",disc:"A price of {0} has a {1}% discount. What is the new price?",unit:"{0} items cost {1}. What do {2} items cost?",work:"How:",
 skill:{num:"Numbers",pat:"Patterns",mem:"Memory",life:"Everyday maths"},rank:["Base Camp","Trail Walker","Climber","Ridge Master","Summit Legend"],streak:"day streak",train:"Train your weakest skill",code:"Challenge code",play:"Play",badcode:"That code is not valid.",chal:"Friend Challenge",target:"Score to beat",review:"Learn from your misses",
+world:"World Ranking",worldD:"One ranked try a day. Top scores from everywhere",top:"Today's top players",played:"You have already played today at this level.",neterr:"Could not reach the leaderboard. Try again.",yourname:"Your leaderboard name",nobody:"No scores yet. Be the first!",
 add:"Each step adds",sub:"Each step subtracts",mul:"Each step multiplies by",grow:"The gap grows by 1 each time",fib:"Add the two numbers before",ord:"Multiply first, then add or subtract"},
 am:{tag:"በማሰብ ወደ ላይ ውጣ፦ ቁጥሮች፣ ቅደም ተከተሎች እና ትውስታ።",level:"ደረጃ",lv:["ጀማሪ","አሳቢ","ሊቅ"],
 daily:"የዕለቱ ፈተና",dailyD:"ዛሬ ለሁሉም ተመሳሳይ 10 ጥያቄዎች",rival:"ተፎካካሪውን አሸንፍ",rivalD:"ከኮምፒውተር ጋር ተወዳደር",duel:"የጓደኛ ውድድር",duelD:"ሁለት ተጫዋቾች፣ አንድ መሣሪያ",calm:"የተረጋጋ ልምምድ",calmD:"ያለ ሰዓት ገደብ ተማር",
-best:"የዛሬ ምርጥ",progress:"የእርስዎ ጉዞ",xp:"ጠቅላላ XP",streakShort:"ተከታታይ",choose:"የመውጣት መንገድ ይምረጡ",chooseHint:"አእምሮዎን በአራት መንገዶች ይፈትኑ።",levelHint:"የችግር ደረጃ ይምረጡ",challengeTitle:"ጓደኛን ይፈትኑ",challengeHint:"የጓደኛዎን ኮድ ያስገቡና ውጤቱን ያሸንፉ።",solve:"አስላ",next:"ቀጣዩ ቁጥር ምንድነው?",watch:"የበሩትን ሳጥኖች ተመልከት",tap:"በርተው የነበሩትን ሳጥኖች ንካ",right:"ትክክል!",wrong:"አልተሳካም።",time:"ጊዜ አልቋል።",answer:"መልስ",go:"ቀጥል",you:"አንተ",bot:"ተፎካካሪ",p1:"ተጫዋች 1",p2:"ተጫዋች 2",pass:"መሣሪያውን ለተጫዋች 2 ስጥ።",start:"ጀምር",done:"ተጠናቋል",win:"አሸንፏል!",tie:"እኩል ነው!",youwin:"አሸንፈሃል!",botwin:"ተፎካካሪው አሸንፏል። እንደገና ሞክር!",correct:"ትክክል",again:"እንደገና ተጫወት",home:"መነሻ",share:"ውጤቴን ቅዳ",copied:"ተቀድቷል",
+best:"የዛሬ ምርጥ",progress:"የእርስዎ ጉዞ",xp:"ጠቅላላ XP",streakShort:"ተከታታይ",choose:"የመውጣት መንገድ ይምረጡ",chooseHint:"አእምሮዎን ይፈትኑ።",levelHint:"የችግር ደረጃ ይምረጡ",challengeTitle:"ጓደኛን ይፈትኑ",challengeHint:"የጓደኛዎን ኮድ ያስገቡና ውጤቱን ያሸንፉ።",solve:"አስላ",next:"ቀጣዩ ቁጥር ምንድነው?",watch:"የበሩትን ሳጥኖች ተመልከት",tap:"በርተው የነበሩትን ሳጥኖች ንካ",right:"ትክክል!",wrong:"አልተሳካም።",time:"ጊዜ አልቋል።",answer:"መልስ",go:"ቀጥል",you:"አንተ",bot:"ተፎካካሪ",p1:"ተጫዋች 1",p2:"ተጫዋች 2",pass:"መሣሪያውን ለተጫዋች 2 ስጥ።",start:"ጀምር",done:"ተጠናቋል",win:"አሸንፏል!",tie:"እኩል ነው!",youwin:"አሸንፈሃል!",botwin:"ተፎካካሪው አሸንፏል። እንደገና ሞክር!",correct:"ትክክል",again:"እንደገና ተጫወት",home:"መነሻ",share:"ውጤቴን ቅዳ",copied:"ተቀድቷል",
 life:"የዕለት ተዕለት ሒሳብ",change:"የዕቃ ዋጋ {0} ነው። {1} ከፈልክ። መልስህ ስንት ነው?",mins:"ከ{0} እስከ {1} ስንት ደቂቃ ነው?",disc:"ዋጋ {0} ሆኖ {1}% ቅናሽ አለው። አዲሱ ዋጋ ስንት ነው?",unit:"{0} ዕቃዎች {1} ያወጣሉ። {2} ዕቃዎች ስንት ያወጣሉ?",work:"አሠራር፦",
 skill:{num:"ቁጥሮች",pat:"ቅደም ተከተል",mem:"ትውስታ",life:"የዕለት ተዕለት ሒሳብ"},rank:["መነሻ ካምፕ","መንገደኛ","ወጣች","የሸንተረር ጌታ","የጫፍ ጀግና"],streak:"ተከታታይ ቀናት",train:"ደካማ ክህሎትህን አለማምድ",code:"የጓደኛ የፈተና ኮድ",play:"ጀምር",badcode:"ኮዱ ትክክል አይደለም።",chal:"የጓደኛ ፈተና",target:"ማለፍ ያለብህ ውጤት",review:"ከስህተቶችህ ተማር",
-add:"በየደረጃው የሚደመር",sub:"በየደረጃው የሚቀነስ",mul:"በየደረጃው የሚባዛው",grow:"ልዩነቱ በየጊዜው በ1 ይጨምራል",fib:"ሁለቱን ቀዳሚ ቁጥሮች ደምር",ord:"መጀመሪያ አባዛ፣ ከዚያ ደምር ወይም ቀንስ"}};
+world:"የዓለም ደረጃ",worldD:"በቀን አንድ የደረጃ ሙከራ",top:"የዛሬ ምርጥ ተጫዋቾች",played:"ዛሬ በዚህ ደረጃ ተጫውተሃል።",neterr:"የደረጃ ሰንጠረዡን ማግኘት አልተቻለም። እንደገና ሞክር።",yourname:"የአንተ የደረጃ ስም",nobody:"ገና ውጤት የለም። የመጀመሪያው ሁን!",
+add:"በየደረጃው የሚደመር",sub:"በየደረጃው የሚቀነስ",mul:"በየደረጃው የሚባዛው",grow:"ልዩነቱ በየጊዜው በ1 ይጨምራል",fib:"ሁለቱን ቀዳሚ ቁጥሮች ደምር",ord:"መጀመሪያ አባዛ፣ ከዚያ ደምር ወይም ቀንስ"},
+om:{tag:"Yaaduudhaan ol ba'i: lakkoofsa, paaternii fi yaadannoo.",level:"Sadarkaa",lv:["Jalqabaa","Xiinxalaa","Ogeessa"],
+daily:"Qormaata Guyyaa",dailyD:"Har'a nama hundaaf gaaffilee 10 wal fakkaataa",rival:"Morkataa Mo'i",rivalD:"Kompiitara wajjin dorgomi",duel:"Dorgommii Hiriyaa",duelD:"Taphattoota lama, meeshaa tokko, gaaffii wal fakkaataa",calm:"Shaakala Tasgabbii",calmD:"Daangaa sa'aatii malee suuta baradhu",
+best:"Qabxii olaanaa har'aa",progress:"IMALA KEE",xp:"XP WALIIGALAA",streakShort:"WALITTI AANSA",choose:"Akkaataa taphaa filadhu",chooseHint:"Sammuu kee qori. Qabxii hangamii argachuu dandeessa?",levelHint:"Ulfaatina filadhu",challengeTitle:"Hiriyaa kee morki",challengeHint:"Koodii hiriyaa keetii galchiitii qabxii isaa caaluuf yaali.",solve:"Herregi",next:"Itti aanee maaltu dhufa?",watch:"Saanduqoota ifan ilaali",tap:"Saanduqoota ifaa turan tuqi",right:"Sirrii!",wrong:"Hin milkoofne.",time:"Yeroon dhumeera.",answer:"Deebii",go:"Itti fufi",you:"Ati",bot:"Morkataa",p1:"Taphataa 1",p2:"Taphataa 2",pass:"Meeshaa taphataa 2ffaaf kenni.",start:"Jalqabi",done:"Xumurameera",win:"mo'ate!",tie:"Qixxee!",youwin:"Dursitee fiixee geesseetta!",botwin:"Morkataan mo'ateera. Irra deebi'ii yaali!",correct:"sirrii",again:"Irra deebi'ii taphadhu",home:"Mana",share:"Bu'aa koo waraabi",copied:"Waraabameera",
+life:"Herrega jireenya guyyaa",change:"Gatiin meeshaa {0} dha. {1} kaffalte. Deebiin kee meeqa?",mins:"{0} hanga {1} daqiiqaa meeqa?",disc:"Gatiin {0} hir'ina {1}% qaba. Gatiin haaraan meeqa?",unit:"Gatiin meeshaalee {0} {1} dha. Meeshaaleen {2} meeqa baasu?",work:"Akkaataa:",
+skill:{num:"Lakkoofsa",pat:"Paaternii",mem:"Yaadannoo",life:"Herrega guyyaa"},rank:["Buufata Jalqabaa","Imalaa","Yaabbataa","Gooftaa Gaaraa","Goota Fiixee"],streak:"guyyaa walitti aanee",train:"Dandeettii kee laafaa shaakali",code:"Koodii dorgommii",play:"Jalqabi",badcode:"Koodiin sun sirrii miti.",chal:"Morkii Hiriyaa",target:"Qabxii caaluu qabdu",review:"Dogoggora kee irraa baradhu",
+world:"Sadarkaa Addunyaa",worldD:"Guyyaatti yaalii sadarkaa tokko",top:"Taphattoota cimoo har'aa",played:"Har'a sadarkaa kanaan taphatteetta.",neterr:"Gabatee sadarkaa argachuu hin dandeenye. Irra deebi'ii yaali.",yourname:"Maqaa kee gabatee irratti",nobody:"Ammaaf qabxiin hin jiru. Isa jalqabaa ta'i!",
+add:"Tarkaanfii hundatti ida'ama:",sub:"Tarkaanfii hundatti hir'ifama:",mul:"Tarkaanfii hundatti baay'ifama:",grow:"Garaagarummaan yeroo hunda 1 dabala",fib:"Lakkoofsota lama duraa ida'i",ord:"Jalqaba baay'isi, itti aansii ida'i yookiin hir'isi"}};
 const $=s=>document.querySelector(s),app=$("#app");
 let lang="en",level=0,G=null,timers=[];
 const mem={};
 const store={get(k){try{return localStorage.getItem(k)??mem[k]}catch{return mem[k]}},set(k,v){mem[k]=v;try{localStorage.setItem(k,v)}catch{}}};
-lang=store.get("ms-lang")==="am"?"am":"en";level=Math.min(2,Math.max(0,+store.get("ms-level")||0));
+lang=["am","om"].includes(store.get("ms-lang"))?store.get("ms-lang"):"en";level=Math.min(2,Math.max(0,+store.get("ms-level")||0));
 const t=k=>T[lang][k];
 function rng(seed){let h=2166136261;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),16777619);
 return()=>{h=h+0x6D2B79F5|0;let x=Math.imul(h^h>>>15,1|h);x^=x+Math.imul(x^x>>>7,61|x);return((x^x>>>14)>>>0)/4294967296}}
@@ -149,6 +162,21 @@ return finish("");
 function finish(note){const set=new Set([a]);while(set.size<4){const c=a+(r()<.5?-1:1)*n(1,10);if(c>=0)set.add(c)}
  const opts=[...set];for(let k=3;k;k--){const j=n(0,k);[opts[k],opts[j]]=[opts[j],opts[k]]}return{kind,text,a,opts,why,note,v}}
 }
+let online=false;
+const api=async(path,body)=>{const r=await fetch(path,body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:undefined);if(!r.ok)throw r.status;return r.json()};
+function playerId(){let id=store.get("ms-id");if(!id){id=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");store.set("ms-id",id)}return id}
+async function world(){
+ try{const w=await api("/api/start",{level,player:playerId()});if(w.played)return board(t("played"));start("world",{seed:w.seed});G.session=w.session}
+ catch{board(t("neterr"))}
+}
+async function board(note,mine){
+ clear();G=null;const card=el("div","card","…");app.replaceChildren(el("h1","",t("top")),el("p","dim",`${t("lv")[level]}`),card,btn(t("home"),home,"main"));
+ if(note)card.before(el("p","",note));
+ try{const d=await api(`/api/top?level=${level}&player=${playerId()}`);
+  card.innerHTML=d.top.length?"":t("nobody");d.top.forEach((r,i)=>card.append(el("div",r.me?"me":"",`${i+1}. ${r.name} · ★ ${r.score}`)));
+  card.after(el("p","dim",`${t("yourname")}: ${d.name}`))}
+ catch{card.textContent=t("neterr")}
+}
 const today=()=>new Date().toLocaleDateString("en-CA");
 function clear(){timers.forEach(clearTimeout);timers.forEach(clearInterval);timers=[]}
 function btn(label,fn,cls){const b=document.createElement("button");b.innerHTML=label;if(cls)b.className=cls;b.onclick=fn;return b}
@@ -156,7 +184,7 @@ function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className
 function home(){
  clear();G=null;document.documentElement.lang=lang;
  const shell=el("div","home-shell"),header=el("header","topbar"),brand=el("div","brand",`<span class="brand-mark" aria-hidden="true">⛰</span><span>Mind Summit</span>`);
- const L=el("div","row locale-switch");[["en","English"],["am","አማርኛ"]].forEach(([k,v])=>{const b=btn(v,()=>{lang=k;store.set("ms-lang",k);home()});b.setAttribute("aria-pressed",lang===k);L.append(b)});header.append(brand,L);
+ const L=el("div","row locale-switch");[["en","English"],["am","አማርኛ"],["om","Afaan Oromoo"]].forEach(([k,v])=>{const b=btn(v,()=>{lang=k;store.set("ms-lang",k);home()});b.setAttribute("aria-pressed",lang===k);L.append(b)});header.append(brand,L);
  const hero=el("section","hero"),intro=el("div","hero-copy");
  intro.append(el("p","eyebrow",`${t("daily")} · ${today()}`),el("h1","","Mind <span>Summit</span>"),el("p","hero-description",t("tag")));
  const S=stats(),ri=rankOf(S.xp),P=el("section","card progress-card"),best=store.get(`ms-best-${today()}-${level}`);
@@ -170,7 +198,10 @@ function home(){
  const levelSection=el("section","section"),levelHead=el("div","section-head");levelHead.append(el("div","",`<p class="section-kicker">${t("levelHint")}</p><h2 class="section-heading">${t("level")}</h2>`));
  const V=el("div","row level-row");t("lv").forEach((v,i)=>{const b=btn(v,()=>{level=i;store.set("ms-level",i);home()});b.setAttribute("aria-pressed",level===i);V.append(b)});levelSection.append(levelHead,V);
  const modesSection=el("section","section"),modeHead=el("div","section-head");modeHead.append(el("div","",`<h2 class="section-heading">${t("choose")}</h2><p class="section-note">${t("chooseHint")}</p>`));
- const M=el("div","mode-grid"),icons=["⚡","🎯","👥","🌿"];["daily","rival","duel","calm"].forEach((m,i)=>{const b=btn(`<span class="mode-icon" aria-hidden="true">${icons[i]}</span><span class="mode-title">${t(m)}</span><small>${t(m+"D")}</small>`,()=>start(m),`mode-card${i===0?" featured":""}`);M.append(b)});modesSection.append(modeHead,M);
+ const M=el("div","mode-grid"),icons=["⚡","🎯","👥","🌿"];["daily","rival","duel","calm"].forEach((m,i)=>{const b=btn(`<span class="mode-icon" aria-hidden="true">${icons[i]}</span><span class="mode-title">${t(m)}</span><small>${t(m+"D")}</small>`,()=>start(m),`mode-card${i===0?" featured":""}`);M.append(b)});const card=(icon,title,note,fn)=>btn(`<span class="mode-icon" aria-hidden="true">${icon}</span><span class="mode-title">${title}</span><small>${note}</small>`,fn,"mode-card");
+ M.append(card("🧠",AT[lang].title,AT[lang].titleD,aptitude));
+ if(online)M.append(card("🌍",t("world"),t("worldD"),world));
+ modesSection.append(modeHead,M);
  const challenge=el("section","challenge-panel"),challengeCopy=el("div","challenge-copy");challengeCopy.append(el("h2","challenge-title",t("challengeTitle")),el("p","",t("challengeHint")));
  const C=el("div","challenge-form"),inp=el("input"),msg=el("p","message");inp.id="code";inp.placeholder=t("code");inp.setAttribute("aria-label",t("code"));inp.setAttribute("maxlength","48");inp.setAttribute("autocomplete","off");inp.setAttribute("spellcheck","false");
  C.append(inp,btn(t("play"),()=>{const m=inp.value.trim().match(/^([012])\.([\w-]{1,40})\.(\d{1,5})$/);if(!m){msg.textContent=t("badcode");return}level=+m[1];store.set("ms-level",level);start("chal",{seed:m[2],target:+m[3]})}));msg.setAttribute("role","status");msg.setAttribute("aria-live","polite");challenge.append(challengeCopy,C,msg);
@@ -184,7 +215,7 @@ function record(){const S=stats(),P=G.players[0];S.xp+=P.score;S.streak=S.last==
  G.qs.forEach((q,i)=>{const k=S.kinds[q.kind]||=[0,0];k[0]+=P.marks.codePointAt(i*2)===0x1F7E9;k[1]++});store.set("ms-stats",JSON.stringify(S))}
 function start(mode,ch,only){
  const seed=ch?ch.seed:mode==="daily"?`daily-${today()}-${level}`:Math.random().toString(36).slice(2,8),r=rng(seed);
- G={mode,seed,only,target:ch?.target,qs:Array.from({length:10},(_,i)=>makeQ(r,i,level,only)),i:0,p:0,players:[{score:0,ok:0,streak:0,marks:""},{score:0,ok:0,streak:0,marks:""}],bot:0};ask();
+ G={mode,seed,only,target:ch?.target,log:[],qs:Array.from({length:10},(_,i)=>makeQ(r,i,level,only)),i:0,p:0,players:[{score:0,ok:0,streak:0,marks:""},{score:0,ok:0,streak:0,marks:""}],bot:0};ask();
 }
 function ask(){
  clear();const q=G.qs[G.i],P=G.players[G.p];
@@ -193,11 +224,12 @@ function ask(){
  top.append(back,status);app.replaceChildren(top);
  const fill=el("i"),bar=el("div","bar timer-bar");bar.setAttribute("aria-hidden","true");bar.append(fill);fill.style.width="100%";
  const card=el("div","card question-card"),area=el("div");app.append(bar,card,area);
- let began,over=false;const limit=20000;
+ let began,over=false,chosen=null;const picked=new Set();const limit=20000;
  const clock=()=>{if(G.mode==="calm"){bar.hidden=true;return}began=Date.now();timers.push(setInterval(()=>{const left=1-(Date.now()-began)/limit;fill.style.width=Math.max(0,left*100)+"%";if(left<=0)end(false,true)},200))};
  let reveal=()=>{};
  function end(ok,timeout){
   if(over)return;over=true;clear();
+  G.log[G.i]={ms:began?Date.now()-began:0,a:chosen,cells:[...picked]};
   const left=G.mode==="calm"?0:Math.max(0,1-(Date.now()-began)/limit);
   if(ok){P.streak++;P.ok++;P.score+=Math.round((100+100*left+10*Math.min(P.streak-1,5))*(1+level*.5))}else P.streak=0;
   P.marks+=ok?"🟩":"🟥";
@@ -209,11 +241,11 @@ function ask(){
  }
  if(q.kind!=="mem"){
   card.append(el("div","dim",t({num:"solve",pat:"next",life:"life"}[q.kind])),el("div",q.kind==="life"?"q long":"q",qText(q)));area.className="answer-grid";
-  const bs=q.opts.map(o=>btn(o,e=>{if(o!==q.a)e.currentTarget.classList.add("bad");end(o===q.a)}));area.append(...bs);
+  const bs=q.opts.map(o=>btn(o,e=>{chosen=o;if(o!==q.a)e.currentTarget.classList.add("bad");end(o===q.a)}));area.append(...bs);
   reveal=()=>bs[q.opts.indexOf(q.a)].classList.add("good");clock();
  }else{
   const title=el("div","q",t("watch"));card.append(title);area.className="memory-grid";area.style.gridTemplateColumns=`repeat(${q.size},1fr)`;
-  let ready=false;const picked=new Set();
+  let ready=false;
   const bs=Array.from({length:q.size**2},(_,k)=>{const b=btn("",()=>{if(!ready||picked.has(k))return;picked.add(k);
    if(!q.cells.includes(k)){b.classList.add("bad");end(false)}else{b.classList.add("good");if(picked.size===q.cells.length)end(true)}},q.cells.includes(k)?"lit":"");b.setAttribute("aria-label",`${Math.floor(k/q.size)+1}, ${k%q.size+1}`);return b});
   area.append(...bs);reveal=()=>q.cells.forEach(k=>bs[k].classList.add("good"));
@@ -228,7 +260,8 @@ function advance(){
  results();
 }
 function results(){
- const[a,b]=G.players;if(G.mode!=="duel")record();let head=t("done"),body=`<div class="q">★ ${a.score}</div><p>${a.ok}/10 ${t("correct")}<br>${a.marks}</p>`;
+ const[a,b]=G.players;if(G.mode!=="duel")record();
+ if(G.mode==="world"){const done=G;return api("/api/finish",{session:done.session,log:done.log}).then(d=>board(`★ ${d.score} (${d.ok}/10)`),()=>board(t("neterr")))}let head=t("done"),body=`<div class="q">★ ${a.score}</div><p>${a.ok}/10 ${t("correct")}<br>${a.marks}</p>`;
  if(G.mode==="rival"){head=t(a.score>G.bot?"youwin":a.score<G.bot?"botwin":"tie");body+=`<p>${t("bot")}: ${G.bot}</p>`}
  if(G.mode==="chal"){head=a.score>G.target?`${t("you")} · ★ ${a.score} > ${G.target} 🏆`:t("chal");body+=`<p>${t("target")}: ${G.target}</p>`}
  if(G.mode==="duel"){head=a.score===b.score?t("tie"):`${t(a.score>b.score?"p1":"p2")} ${t("win")}`;body=`<p>${t("p1")}: <b>${a.score}</b> (${a.ok}/10)</p><p>${t("p2")}: <b>${b.score}</b> (${b.ok}/10)</p>`}
@@ -243,6 +276,7 @@ function results(){
  if(missed.length){panel.append(el("h2","section-heading",t("review")));missed.forEach(q=>panel.append(el("div","card",`${qText(q)}<br><b>${t("answer")}: ${q.a}</b>${q.why?`<br><span class="dim">${t(q.why)} ${q.note}</span>`:""}`)))}
 }
 home();
+if(location.protocol.startsWith("http"))api("/api/health").then(d=>{if(d.ok){online=true;if(!G)home()}}).catch(()=>{});
 if(location.protocol==="https:")try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch{}
 </script>
 </body>

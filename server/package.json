@@ -1,0 +1,1 @@
+{"name":"mind-summit","version":"3.0.0","private":true,"scripts":{"start":"node server.js"},"engines":{"node":">=20"},"dependencies":{"mongodb":"^6.0.0"}}

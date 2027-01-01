@@ -1,6 +1,6 @@
 # Mind Summit
 
-A polished, offline-friendly brain-challenge game for number, pattern, memory and everyday-maths puzzles. Available in English and Amharic.
+A polished, offline-friendly brain-challenge game for number, pattern, memory and everyday-maths puzzles. Available in English, Amharic and Afaan Oromoo.
 
 ## Game modes
 
@@ -8,6 +8,7 @@ A polished, offline-friendly brain-challenge game for number, pattern, memory an
 - **Beat the Rival:** compete against a computer score
 - **Friend Duel:** two players, one device, same puzzles
 - **Calm Practice:** no timer
+- **Aptitude & IQ Practice:** 28 puzzles in seven areas, with an IQ-style practice score. It is not a real IQ measurement.
 
 Levels: Explorer, Thinker, Master.
 
@@ -50,4 +51,8 @@ Publishing is manual so a regular code push does not deploy unexpectedly. GitHub
 
 ## Privacy
 
-No accounts, ads or tracking. Language, level, best scores and progress are saved only in the player's browser.
+No accounts, ads or tracking. Language, level, best scores and progress are saved only in the player's browser. If you run the optional ranking server, it also stores a generated player name, a random ID and daily scores.
+
+## World ranking (optional, needs a server)
+
+GitHub Pages and the mobile apps don't include the ranking. To use it on the web, run the server on a host such as Render with build command `cd server && npm install`, start command `node server/server.js` and the environment variable `MONGODB_URI`. Never commit that connection string.
